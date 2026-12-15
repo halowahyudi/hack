@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Hapus Data Susun Blok"
+  description="Cara meminta penghapusan data untuk game Android Susun Blok oleh Wahyudi: data yang dihapus, data yang disimpan, dan masa retensinya."
+>
+  <article class="container-page max-w-3xl py-12 md:py-16">
+    <div class="prose prose-custom max-w-none">
+<h1>Hapus Data Susun Blok</h1>
+<p>Aplikasi: <strong>Susun Blok</strong> (Google Play, <code>com.susun.blok</code>) · Developer: <strong>Wahyudi</strong> · Kontak: <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a></p>
+
+<p>Susun Blok tidak memiliki akun atau login, dan tidak meminta nama, email, atau nomor telepon. Data yang ada hanya progres game di perangkatmu, serta data teknis anonim yang terkait dengan ID instalasi acak dan ID iklan. Berikut cara menghapus semuanya.</p>
+
+<h2>Langkah 1: Hapus data game di perangkat (langsung terhapus)</h2>
+<ol>
+  <li>Buka <em>Setelan</em> HP → <em>Aplikasi</em> → <em>Susun Blok</em> → <em>Penyimpanan</em> → <em>Hapus data</em>, <strong>atau</strong> uninstall aplikasi.</li>
+</ol>
+<p><strong>Yang terhapus seketika:</strong> skor terbaik, koin, skin dan tema, statistik prestasi, misi, hadiah harian, pengaturan, dan game yang sedang berjalan. Langkah ini juga mereset ID instalasi Firebase, sehingga data analitik lama tidak lagi terhubung dengan perangkatmu.</p>
+
+<h2>Langkah 2: Hapus atau reset ID iklan</h2>
+<ol>
+  <li>Buka <em>Setelan</em> HP → <em>Google</em> → <em>Iklan</em> (atau <em>Privasi</em> → <em>Iklan</em>) → <em>Hapus ID iklan</em> / <em>Reset ID iklan</em>.</li>
+</ol>
+<p>Data iklan diproses oleh Google AdMob sesuai <a href="https://policies.google.com/privacy">Kebijakan Privasi Google</a>.</p>
+
+<h2>Langkah 3 (opsional): Minta penghapusan lewat email</h2>
+<ol>
+  <li>Kirim email ke <a href="mailto:hi@wahyudi.dev?subject=Hapus%20data%20Susun%20Blok">hi@wahyudi.dev</a> dengan subjek <strong>"Hapus data Susun Blok"</strong>.</li>
+  <li>Kami akan membalas dan memproses permintaanmu paling lambat <strong>30 hari</strong>.</li>
+</ol>
+
+<h2>Data yang disimpan dan masa retensinya</h2>
+<table>
+  <thead><tr><th>Data</th><th>Disimpan oleh</th><th>Masa simpan</th></tr></thead>
+  <tbody>
+    <tr><td>Progres game, koin, pengaturan</td><td>Perangkatmu saja</td><td>Terhapus seketika lewat Langkah 1</td></tr>
+    <tr><td>Data analitik anonim (peristiwa dalam game, info perangkat, ID instalasi)</td><td>Firebase Analytics (Google)</td><td>Terhapus otomatis setelah <strong>2 bulan</strong></td></tr>
+    <tr><td>Laporan crash (info perangkat dan error)</td><td>Firebase Crashlytics (Google)</td><td>Terhapus otomatis setelah <strong>90 hari</strong></td></tr>
+    <tr><td>Data iklan (ID iklan, perkiraan lokasi dari IP)</td><td>Google AdMob</td><td>Sesuai kebijakan retensi Google; bisa direset lewat Langkah 2</td></tr>
+  </tbody>
+</table>
+<p>Laporan statistik gabungan yang tidak bisa dikaitkan dengan perangkat mana pun dapat disimpan lebih lama. Kami tidak menjual data dan tidak menyimpan data di server milik kami sendiri.</p>
+
+<p>Lihat juga: <a href="/susunblok-kebijakan-privasi">Kebijakan Privasi Susun Blok</a>.</p>
+
+<hr />
+
+<h1>Delete Your Susun Blok Data</h1>
+<p>App: <strong>Susun Blok</strong> (Google Play, <code>com.susun.blok</code>) · Developer: <strong>Wahyudi</strong> · Contact: <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a></p>
+
+<p>Susun Blok has no account or login and never asks for your name, email or phone number. The only data is your game progress on your device, plus anonymous technical data tied to a random installation ID and your advertising ID. Here is how to delete all of it.</p>
+
+<h2>Step 1: Delete game data on your device (immediate)</h2>
+<ol>
+  <li>Open your phone's <em>Settings</em> → <em>Apps</em> → <em>Susun Blok</em> → <em>Storage</em> → <em>Clear data</em>, <strong>or</strong> uninstall the app.</li>
+</ol>
+<p><strong>Deleted immediately:</strong> best score, coins, skins and themes, achievement stats, missions, daily rewards, settings and the game in progress. This also resets the Firebase installation ID, so older analytics data is no longer linked to your device.</p>
+
+<h2>Step 2: Delete or reset your advertising ID</h2>
+<ol>
+  <li>Open <em>Settings</em> → <em>Google</em> → <em>Ads</em> (or <em>Privacy</em> → <em>Ads</em>) → <em>Delete advertising ID</em> / <em>Reset advertising ID</em>.</li>
+</ol>
+
+<h2>Step 3 (optional): Request deletion by email</h2>
+<ol>
+  <li>Email <a href="mailto:hi@wahyudi.dev?subject=Delete%20Susun%20Blok%20data">hi@wahyudi.dev</a> with the subject <strong>"Delete Susun Blok data"</strong>.</li>
+  <li>We will reply and process your request within <strong>30 days</strong>.</li>
+</ol>
+
+<h2>Data kept and retention periods</h2>
+<table>
+  <thead><tr><th>Data</th><th>Kept by</th><th>Retention</th></tr></thead>
+  <tbody>
+    <tr><td>Game progress, coins, settings</td><td>Your device only</td><td>Deleted immediately via Step 1</td></tr>
+    <tr><td>Anonymous analytics (in-game events, device info, installation ID)</td><td>Firebase Analytics (Google)</td><td>Deleted automatically after <strong>2 months</strong></td></tr>
+    <tr><td>Crash reports (device and error info)</td><td>Firebase Crashlytics (Google)</td><td>Deleted automatically after <strong>90 days</strong></td></tr>
+    <tr><td>Advertising data (advertising ID, approximate location from IP)</td><td>Google AdMob</td><td>Per Google's retention policy; can be reset via Step 2</td></tr>
+  </tbody>
+</table>
+<p>Aggregated statistics that cannot be linked to any device may be kept longer. We do not sell data and do not store data on servers of our own.</p>
+
+<p>See also: <a href="/susunblok-kebijakan-privasi">Susun Blok Privacy Policy</a>.</p>
+    </div>
+  </article>
+</BaseLayout>
