@@ -4,14 +4,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Hapus Data Susun Blok"
-  description="Cara meminta penghapusan data untuk game Android Susun Blok oleh Wahyudi: data yang dihapus, data yang disimpan, dan masa retensinya."
+  description="Cara menghapus data dan akun Main Bareng untuk game Android Susun Blok oleh Wahyudi: data yang dihapus, data yang disimpan, dan masa retensinya."
 >
   <article class="container-page max-w-3xl py-12 md:py-16">
     <div class="prose prose-custom max-w-none">
 <h1>Hapus Data Susun Blok</h1>
 <p>Aplikasi: <strong>Susun Blok</strong> (Google Play, <code>com.susun.blok</code>) · Developer: <strong>Wahyudi</strong> · Kontak: <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a></p>
 
-<p>Susun Blok tidak memiliki akun atau login, dan tidak meminta nama, email, atau nomor telepon. Data yang ada hanya progres game di perangkatmu, serta data teknis anonim yang terkait dengan ID instalasi acak dan ID iklan. Berikut cara menghapus semuanya.</p>
+<p>Mode klasik Susun Blok tidak memiliki akun atau login, dan tidak meminta nama, email, atau nomor telepon. Datanya hanya progres game di perangkatmu, serta data teknis anonim yang terkait dengan ID instalasi acak dan ID iklan. Bila kamu bermain <strong>Main Bareng</strong>, ada juga akun yang dibuat lewat login Google (lihat Langkah 0). Berikut cara menghapus semuanya.</p>
+
+<h2>Langkah 0: Hapus akun Main Bareng (bila pernah login)</h2>
+<ol>
+  <li>Buka aplikasi → <em>Pengaturan</em> (ikon roda gigi) → <em>Akun Main Bareng</em> → <em>Hapus akun</em>, lalu konfirmasi.</li>
+</ol>
+<p><strong>Yang terhapus seketika:</strong> akun Main Bareng (ID pemain, nama panggilan, avatar) dan catatan koin balapan di server kami, serta akun Firebase Authentication yang terhubung dengan akun Google-mu. Bila aplikasi tidak bisa dibuka lagi, minta penghapusan lewat email (Langkah 3) dan sebutkan email akun Google yang dipakai.</p>
 
 <h2>Langkah 1: Hapus data game di perangkat (langsung terhapus)</h2>
 <ol>
@@ -36,12 +42,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <thead><tr><th>Data</th><th>Disimpan oleh</th><th>Masa simpan</th></tr></thead>
   <tbody>
     <tr><td>Progres game, koin, pengaturan</td><td>Perangkatmu saja</td><td>Terhapus seketika lewat Langkah 1</td></tr>
+    <tr><td>Akun Main Bareng (ID pengguna Firebase, ID pemain, nama panggilan, avatar) dan catatan koin balapan</td><td>Server Main Bareng kami di Cloudflare</td><td>Sampai akun dihapus; terhapus seketika lewat Langkah 0</td></tr>
+    <tr><td>Data room selama balapan (papan, skor, item, ping)</td><td>Server Main Bareng kami di Cloudflare</td><td>Terhapus otomatis paling lama 30 menit setelah room tidak dipakai</td></tr>
+    <tr><td>Akun login (ID pengguna, email, nama, foto profil Google)</td><td>Firebase Authentication (Google)</td><td>Sampai akun dihapus; terhapus lewat Langkah 0</td></tr>
+    <tr><td>Log teknis server (alamat IP, waktu permintaan)</td><td>Cloudflare</td><td>Terhapus otomatis setelah beberapa hari</td></tr>
     <tr><td>Data analitik anonim (peristiwa dalam game, info perangkat, ID instalasi)</td><td>Firebase Analytics (Google)</td><td>Terhapus otomatis setelah <strong>2 bulan</strong></td></tr>
     <tr><td>Laporan crash (info perangkat dan error)</td><td>Firebase Crashlytics (Google)</td><td>Terhapus otomatis setelah <strong>90 hari</strong></td></tr>
     <tr><td>Data iklan (ID iklan, perkiraan lokasi dari IP)</td><td>Google AdMob</td><td>Sesuai kebijakan retensi Google; bisa direset lewat Langkah 2</td></tr>
+    <tr><td>Token notifikasi untuk kabar &amp; event</td><td>Firebase Cloud Messaging (Google)</td><td>Terhapus saat kamu mematikan <em>Kabar &amp; event</em> di Pengaturan aplikasi atau lewat Langkah 1; token yang tidak dipakai kedaluwarsa otomatis setelah <strong>270 hari</strong></td></tr>
   </tbody>
 </table>
-<p>Laporan statistik gabungan yang tidak bisa dikaitkan dengan perangkat mana pun dapat disimpan lebih lama. Kami tidak menjual data dan tidak menyimpan data di server milik kami sendiri.</p>
+<p>Laporan statistik gabungan yang tidak bisa dikaitkan dengan perangkat mana pun dapat disimpan lebih lama. Kami tidak menjual data. Satu-satunya data di server kami adalah data Main Bareng di atas.</p>
 
 <p>Lihat juga: <a href="/susunblok-kebijakan-privasi">Kebijakan Privasi Susun Blok</a>.</p>
 
@@ -50,7 +61,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <h1>Delete Your Susun Blok Data</h1>
 <p>App: <strong>Susun Blok</strong> (Google Play, <code>com.susun.blok</code>) · Developer: <strong>Wahyudi</strong> · Contact: <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a></p>
 
-<p>Susun Blok has no account or login and never asks for your name, email or phone number. The only data is your game progress on your device, plus anonymous technical data tied to a random installation ID and your advertising ID. Here is how to delete all of it.</p>
+<p>Susun Blok's classic mode has no account or login and never asks for your name, email or phone number. Its data is your game progress on your device, plus anonymous technical data tied to a random installation ID and your advertising ID. If you play <strong>Main Bareng</strong>, there is also an account created through Google sign-in (see Step 0). Here is how to delete all of it.</p>
+
+<h2>Step 0: Delete your Main Bareng account (if you ever signed in)</h2>
+<ol>
+  <li>Open the app → <em>Settings</em> (gear icon) → <em>Akun Main Bareng</em> → <em>Hapus akun</em>, then confirm.</li>
+</ol>
+<p><strong>Deleted immediately:</strong> your Main Bareng account (player ID, nickname, avatar) and race coin records on our server, and the Firebase Authentication account linked to your Google account. If you can no longer open the app, request deletion by email (Step 3) and mention the Google account email you used.</p>
 
 <h2>Step 1: Delete game data on your device (immediate)</h2>
 <ol>
@@ -74,12 +91,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <thead><tr><th>Data</th><th>Kept by</th><th>Retention</th></tr></thead>
   <tbody>
     <tr><td>Game progress, coins, settings</td><td>Your device only</td><td>Deleted immediately via Step 1</td></tr>
+    <tr><td>Main Bareng account (Firebase user ID, player ID, nickname, avatar) and race coin records</td><td>Our Main Bareng server on Cloudflare</td><td>Until the account is deleted; deleted immediately via Step 0</td></tr>
+    <tr><td>Room data during a race (board, score, items, ping)</td><td>Our Main Bareng server on Cloudflare</td><td>Deleted automatically at most 30 minutes after the room is idle</td></tr>
+    <tr><td>Sign-in account (user ID, Google email, name, profile photo)</td><td>Firebase Authentication (Google)</td><td>Until the account is deleted; deleted via Step 0</td></tr>
+    <tr><td>Server technical logs (IP address, request time)</td><td>Cloudflare</td><td>Deleted automatically after a few days</td></tr>
     <tr><td>Anonymous analytics (in-game events, device info, installation ID)</td><td>Firebase Analytics (Google)</td><td>Deleted automatically after <strong>2 months</strong></td></tr>
     <tr><td>Crash reports (device and error info)</td><td>Firebase Crashlytics (Google)</td><td>Deleted automatically after <strong>90 days</strong></td></tr>
     <tr><td>Advertising data (advertising ID, approximate location from IP)</td><td>Google AdMob</td><td>Per Google's retention policy; can be reset via Step 2</td></tr>
+    <tr><td>Notification token for news &amp; events</td><td>Firebase Cloud Messaging (Google)</td><td>Deleted when you turn off <em>Kabar &amp; event</em> in the app's Settings or via Step 1; unused tokens expire automatically after <strong>270 days</strong></td></tr>
   </tbody>
 </table>
-<p>Aggregated statistics that cannot be linked to any device may be kept longer. We do not sell data and do not store data on servers of our own.</p>
+<p>Aggregated statistics that cannot be linked to any device may be kept longer. We do not sell data. The only data on our server is the Main Bareng data above.</p>
 
 <p>See also: <a href="/susunblok-kebijakan-privasi">Susun Blok Privacy Policy</a>.</p>
     </div>

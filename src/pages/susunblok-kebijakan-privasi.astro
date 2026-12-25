@@ -4,22 +4,34 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Kebijakan Privasi Susun Blok"
-  description="Kebijakan privasi game Android Susun Blok: data yang dikumpulkan, layanan pihak ketiga, iklan, dan hak pengguna."
+  description="Kebijakan privasi game Android Susun Blok: data yang dikumpulkan, akun Main Bareng, layanan pihak ketiga, iklan, dan hak pengguna."
 >
   <article class="container-page max-w-3xl py-12 md:py-16">
     <div class="prose prose-custom max-w-none">
 <h1>Kebijakan Privasi Susun Blok</h1>
-<p class="meta">Berlaku sejak: 15 Desember 2026 · Developer: Wahyudi · Kontak: <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a></p>
+<p class="meta">Berlaku sejak: 15 Desember 2026 · Diperbarui: 26 Desember 2026 · Developer: Wahyudi · Kontak: <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a></p>
 
 <p>Susun Blok ("aplikasi") adalah game puzzle balok untuk Android. Kebijakan ini menjelaskan data apa yang dikumpulkan saat kamu bermain, untuk apa, dan pilihan yang kamu punya.</p>
 
 <h2>1. Data yang kami simpan di perangkatmu</h2>
-<p>Skor terbaik, jumlah koin, skin dan tema yang dimiliki, pengaturan (suara, getaran), serta game yang sedang berjalan disimpan <strong>hanya di perangkatmu</strong>. Kami tidak mengirim data ini ke server kami. Data ini hilang bila aplikasi dihapus.</p>
+<p>Skor terbaik, jumlah koin, skin dan tema yang dimiliki, pengaturan (suara, getaran), serta game yang sedang berjalan disimpan <strong>hanya di perangkatmu</strong>. Kami tidak mengirim data ini ke server kami. Data ini hilang bila aplikasi dihapus. Satu-satunya pengecualian: perubahan koin dari Main Bareng (taruhan dan hadiah) dicatat di server sampai aplikasi mengambilnya (lihat bagian 3).</p>
 
-<h2>2. Kami tidak meminta data pribadi</h2>
-<p>Aplikasi tidak memiliki akun atau login, dan tidak meminta nama, email, nomor telepon, kontak, foto, atau lokasi akurat.</p>
+<h2>2. Mode klasik tanpa akun</h2>
+<p>Mode klasik tidak memiliki akun atau login, dan tidak meminta nama, email, nomor telepon, kontak, foto, atau lokasi akurat. Akun hanya dipakai bila kamu memilih bermain Main Bareng.</p>
 
-<h2>3. Layanan pihak ketiga</h2>
+<h2>3. Main Bareng (opsional)</h2>
+<p>Main Bareng adalah balapan 2 sampai 4 pemain lewat internet. Untuk memakainya kamu masuk dengan akun Google melalui Firebase Authentication. Google memberikan ID pengguna Firebase, alamat email, nama, dan foto profil akun Google-mu kepada Firebase. Kami hanya memakai ID pengguna Firebase untuk mengenali akunmu. Nama, email, dan foto Google-mu <strong>tidak ditampilkan</strong> kepada pemain lain dan tidak disimpan di server kami.</p>
+<p>Server Main Bareng berjalan di Cloudflare (Workers, D1, dan Durable Objects) dan menyimpan:</p>
+<table>
+  <tr><th>Data</th><th>Tujuan</th><th>Masa simpan</th></tr>
+  <tr><td>Akun: ID pengguna Firebase, ID pemain acak, nama panggilan, pilihan avatar, waktu dibuat</td><td>Mengenali kamu di room</td><td>Sampai kamu menghapus akun</td></tr>
+  <tr><td>Catatan koin balapan: taruhan dan hadiah, kode room, waktu</td><td>Memastikan hadiah tetap masuk walau aplikasi ditutup sebelum balapan selesai</td><td>Sampai kamu menghapus akun</td></tr>
+  <tr><td>Data room selama bermain: papan, skor, item, ping, dan jumlah koin yang dilaporkan aplikasi untuk cek taruhan</td><td>Menjalankan dan mewasiti balapan</td><td>Hanya selama room dipakai; dihapus otomatis paling lama 30 menit setelah room tidak dipakai</td></tr>
+  <tr><td>Log teknis: alamat IP, waktu dan jenis permintaan</td><td>Keamanan dan memperbaiki error</td><td>Disimpan Cloudflare beberapa hari</td></tr>
+</table>
+<p>Pemain lain di room yang sama dapat melihat nama panggilan, avatar, papan, skor, item, ping, dan apakah koinmu cukup untuk taruhan. Kami tidak menjual data ini dan tidak memakainya untuk iklan.</p>
+
+<h2>4. Layanan pihak ketiga</h2>
 <p>Aplikasi memakai layanan Google berikut, yang dapat mengumpulkan data secara otomatis:</p>
 <table>
   <tr><th>Layanan</th><th>Data</th><th>Tujuan</th></tr>
@@ -27,66 +39,94 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <tr><td>Firebase Analytics</td><td>ID instalasi aplikasi, peristiwa dalam game (mis. mulai/selesai main, skor), info perangkat</td><td>Memahami cara aplikasi dipakai dan memperbaikinya</td></tr>
   <tr><td>Firebase Crashlytics</td><td>Laporan crash, info perangkat dan sistem operasi</td><td>Menemukan dan memperbaiki error</td></tr>
   <tr><td>Firebase Remote Config</td><td>ID instalasi aplikasi</td><td>Menyesuaikan pengaturan game tanpa update</td></tr>
+  <tr><td>Firebase Cloud Messaging</td><td>Token notifikasi dan ID instalasi aplikasi, versi aplikasi</td><td>Mengirim kabar dan event game (mis. tema baru) ke perangkatmu</td></tr>
+  <tr><td>Firebase Authentication (hanya Main Bareng)</td><td>ID pengguna Firebase, email, nama, dan foto profil akun Google</td><td>Login ke Main Bareng</td></tr>
+  <tr><td>Cloudflare (hanya Main Bareng)</td><td>Data di bagian 3, alamat IP</td><td>Menjalankan server Main Bareng</td></tr>
 </table>
-<p>Data tersebut diproses oleh Google sesuai <a href="https://policies.google.com/privacy">Kebijakan Privasi Google</a>. Cara Google memakai data dari aplikasi mitra: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.</p>
+<p>Data layanan Google diproses oleh Google sesuai <a href="https://policies.google.com/privacy">Kebijakan Privasi Google</a>. Cara Google memakai data dari aplikasi mitra: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.</p>
 
-<h2>4. Iklan</h2>
+<h2>5. Iklan</h2>
 <p>Aplikasi ini gratis dan menampilkan iklan. Kamu bisa mereset atau menghapus ID iklan, serta mematikan iklan yang dipersonalisasi, di <em>Pengaturan → Google → Iklan</em> pada perangkat Android-mu. Koin yang didapat dari menonton iklan hanya berlaku di dalam game dan tidak dapat ditukar dengan uang.</p>
 
-<h2>5. Notifikasi</h2>
-<p>Bila kamu mengizinkan, aplikasi menjadwalkan pengingat bermain di perangkatmu sendiri (notifikasi lokal). Tidak ada data yang dikirim untuk ini, dan pengingat bisa dimatikan di menu Pengaturan aplikasi.</p>
+<h2>6. Notifikasi</h2>
+<p>Bila kamu mengizinkan notifikasi, aplikasi dapat menampilkan dua jenis notifikasi:</p>
+<ul>
+  <li><strong>Pengingat harian</strong>: dijadwalkan di perangkatmu sendiri (notifikasi lokal). Tidak ada data yang dikirim untuk ini. Bisa dimatikan lewat <em>Pengingat harian</em> di menu Pengaturan aplikasi.</li>
+  <li><strong>Kabar &amp; event</strong>: kabar sesekali dari kami, misalnya tema baru atau event, dikirim lewat Firebase Cloud Messaging. Untuk ini aplikasi membuat token notifikasi acak yang tidak berisi data pribadi. Bila kamu mematikan <em>Kabar &amp; event</em> di menu Pengaturan aplikasi, token itu dihapus dan kabar tidak lagi dikirim.</li>
+</ul>
+<p>Kamu juga bisa mematikan semua notifikasi Susun Blok di <em>Setelan</em> HP → <em>Aplikasi</em> → <em>Susun Blok</em> → <em>Notifikasi</em>.</p>
 
-<h2>6. Anak-anak</h2>
+<h2>7. Anak-anak</h2>
 <p>Aplikasi ini tidak ditujukan untuk anak di bawah 13 tahun, dan kami tidak dengan sengaja mengumpulkan data pribadi dari anak di bawah 13 tahun. Bila kamu yakin seorang anak telah memberikan data kepada kami, hubungi kami agar data tersebut dihapus.</p>
 
-<h2>7. Keamanan dan penyimpanan</h2>
-<p>Semua data yang dikirim oleh layanan di atas dienkripsi saat transit (HTTPS). Data analitik disimpan oleh Google sesuai masa retensi layanan Firebase.</p>
+<h2>8. Keamanan dan penyimpanan</h2>
+<p>Semua data yang dikirim oleh layanan di atas dienkripsi saat transit (HTTPS dan WebSocket aman). Data analitik disimpan oleh Google sesuai masa retensi layanan Firebase. Data akun Main Bareng disimpan di database Cloudflare D1 di wilayah Asia-Pasifik.</p>
 
-<h2>8. Hak kamu</h2>
-<p>Kamu dapat meminta penghapusan data analitik yang terkait dengan perangkatmu dengan menghubungi <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a>. Menghapus aplikasi menghapus semua data yang tersimpan di perangkat. Panduan lengkap: <a href="https://wahyudi.dev/susunblok-hapus-data">wahyudi.dev/susunblok-hapus-data</a>.</p>
+<h2>9. Hak kamu</h2>
+<p>Kamu bisa menghapus akun Main Bareng kapan saja lewat <em>Pengaturan</em> aplikasi → <em>Akun Main Bareng</em> → <em>Hapus akun</em>. Akun, nama panggilan, dan catatan koin di server kami langsung terhapus, begitu juga akun Firebase-mu. Kamu juga dapat meminta penghapusan data analitik yang terkait dengan perangkatmu dengan menghubungi <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a>. Menghapus aplikasi menghapus semua data yang tersimpan di perangkat. Panduan lengkap: <a href="https://wahyudi.dev/susunblok-hapus-data">wahyudi.dev/susunblok-hapus-data</a>.</p>
 
-<h2>9. Perubahan kebijakan</h2>
+<h2>10. Perubahan kebijakan</h2>
 <p>Kebijakan ini dapat diperbarui. Perubahan akan dimuat di halaman ini beserta tanggal berlakunya.</p>
 
 <hr>
 
 <h1>Privacy Policy: Susun Blok</h1>
-<p class="meta">Effective: December 15, 2026 · Developer: Wahyudi · Contact: <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a></p>
+<p class="meta">Effective: December 15, 2026 · Updated: December 26, 2026 · Developer: Wahyudi · Contact: <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a></p>
 
 <p>Susun Blok ("the app") is a block puzzle game for Android. This policy explains what data is collected when you play, why, and the choices you have.</p>
 
 <h2>1. Data stored on your device</h2>
-<p>Your best score, coins, owned skins and themes, settings (sound, vibration) and the game in progress are stored <strong>only on your device</strong>. We do not send them to our servers. They are removed when you uninstall the app.</p>
+<p>Your best score, coins, owned skins and themes, settings (sound, vibration) and the game in progress are stored <strong>only on your device</strong>. We do not send them to our servers. They are removed when you uninstall the app. The one exception: coin changes from Main Bareng (stakes and prizes) are recorded on our server until the app collects them (see section 3).</p>
 
-<h2>2. No personal data requested</h2>
-<p>The app has no account or login and does not ask for your name, email, phone number, contacts, photos or precise location.</p>
+<h2>2. Classic mode needs no account</h2>
+<p>Classic mode has no account or login and does not ask for your name, email, phone number, contacts, photos or precise location. An account is used only if you choose to play Main Bareng.</p>
 
-<h2>3. Third-party services</h2>
+<h2>3. Main Bareng (optional)</h2>
+<p>Main Bareng is a race between 2 to 4 players over the internet. To use it you sign in with your Google account through Firebase Authentication. Google gives Firebase your Firebase user ID, email address, name and profile photo. We only use the Firebase user ID to recognise your account. Your Google name, email and photo are <strong>not shown</strong> to other players and are not stored on our server.</p>
+<p>The Main Bareng server runs on Cloudflare (Workers, D1 and Durable Objects) and keeps:</p>
+<table>
+  <tr><th>Data</th><th>Purpose</th><th>Retention</th></tr>
+  <tr><td>Account: Firebase user ID, random player ID, nickname, avatar choice, creation time</td><td>Recognising you in rooms</td><td>Until you delete your account</td></tr>
+  <tr><td>Race coin records: stakes and prizes, room code, time</td><td>Making sure prizes arrive even if the app was closed before the race ended</td><td>Until you delete your account</td></tr>
+  <tr><td>Room data while playing: board, score, items, ping, and the coin balance the app reports for the stake check</td><td>Running and refereeing the race</td><td>Only while the room is in use; deleted automatically at most 30 minutes after the room is idle</td></tr>
+  <tr><td>Technical logs: IP address, time and type of request</td><td>Security and fixing errors</td><td>Kept by Cloudflare for a few days</td></tr>
+</table>
+<p>Other players in the same room can see your nickname, avatar, board, score, items, ping and whether your coins cover the stake. We do not sell this data or use it for ads.</p>
+
+<h2>4. Third-party services</h2>
 <table>
   <tr><th>Service</th><th>Data</th><th>Purpose</th></tr>
   <tr><td>Google AdMob</td><td>Advertising ID, IP address (approximate location), device info, ad interactions</td><td>Serving and measuring ads, fraud prevention</td></tr>
   <tr><td>Firebase Analytics</td><td>App instance ID, in-game events (e.g. game start/end, score), device info</td><td>Understanding how the app is used and improving it</td></tr>
   <tr><td>Firebase Crashlytics</td><td>Crash reports, device and OS info</td><td>Finding and fixing errors</td></tr>
   <tr><td>Firebase Remote Config</td><td>App instance ID</td><td>Adjusting game settings without an update</td></tr>
+  <tr><td>Firebase Cloud Messaging</td><td>Notification token and app instance ID, app version</td><td>Sending game news and events (e.g. new themes) to your device</td></tr>
+  <tr><td>Firebase Authentication (Main Bareng only)</td><td>Firebase user ID, Google account email, name and profile photo</td><td>Signing in to Main Bareng</td></tr>
+  <tr><td>Cloudflare (Main Bareng only)</td><td>The data in section 3, IP address</td><td>Running the Main Bareng server</td></tr>
 </table>
-<p>This data is processed by Google under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. See also <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from partner apps</a>.</p>
+<p>Data from Google services is processed by Google under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. See also <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from partner apps</a>.</p>
 
-<h2>4. Ads</h2>
+<h2>5. Ads</h2>
 <p>The app is free and shows ads. You can reset or delete your advertising ID and opt out of personalised ads in <em>Settings → Google → Ads</em> on your Android device. Coins earned by watching ads are for in-game items only and cannot be exchanged for money.</p>
 
-<h2>5. Notifications</h2>
-<p>If you allow it, the app schedules play reminders on your own device (local notifications). No data is sent for this, and reminders can be turned off in the app's Settings.</p>
+<h2>6. Notifications</h2>
+<p>If you allow notifications, the app can show two kinds:</p>
+<ul>
+  <li><strong>Daily reminders</strong> are scheduled on your own device (local notifications). No data is sent for them. Turn them off with <em>Pengingat harian</em> in the app's Settings.</li>
+  <li><strong>News &amp; events</strong> are occasional messages from us, such as a new theme or an event, sent through Firebase Cloud Messaging. For these the app creates a random notification token that contains no personal data. Turning off <em>Kabar &amp; event</em> in the app's Settings deletes that token and stops these messages.</li>
+</ul>
+<p>You can also turn off all Susun Blok notifications in your phone's <em>Settings</em> → <em>Apps</em> → <em>Susun Blok</em> → <em>Notifications</em>.</p>
 
-<h2>6. Children</h2>
+<h2>7. Children</h2>
 <p>The app is not directed at children under 13, and we do not knowingly collect personal data from children under 13. If you believe a child has provided us with data, contact us and we will delete it.</p>
 
-<h2>7. Security and retention</h2>
-<p>All data sent by the services above is encrypted in transit (HTTPS). Analytics data is kept by Google according to Firebase's retention settings.</p>
+<h2>8. Security and retention</h2>
+<p>All data sent by the services above is encrypted in transit (HTTPS and secure WebSocket). Analytics data is kept by Google according to Firebase's retention settings. Main Bareng account data is stored in a Cloudflare D1 database in the Asia-Pacific region.</p>
 
-<h2>8. Your rights</h2>
-<p>You can request deletion of analytics data linked to your device by emailing <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a>. Uninstalling the app removes all data stored on the device. Full guide: <a href="https://wahyudi.dev/susunblok-hapus-data">wahyudi.dev/susunblok-hapus-data</a>.</p>
+<h2>9. Your rights</h2>
+<p>You can delete your Main Bareng account at any time in the app's <em>Settings</em> → <em>Akun Main Bareng</em> → <em>Hapus akun</em>. Your account, nickname and coin records on our server are deleted immediately, and so is your Firebase account. You can also request deletion of analytics data linked to your device by emailing <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a>. Uninstalling the app removes all data stored on the device. Full guide: <a href="https://wahyudi.dev/susunblok-hapus-data">wahyudi.dev/susunblok-hapus-data</a>.</p>
 
-<h2>9. Changes</h2>
+<h2>10. Changes</h2>
 <p>We may update this policy. Changes will be posted on this page with a new effective date.</p>
     </div>
   </article>

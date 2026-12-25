@@ -4,12 +4,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Syarat Layanan Susun Blok"
-  description="Syarat layanan game Android Susun Blok: hak cipta, penggunaan yang diizinkan, item dalam game, dan iklan."
+  description="Syarat layanan game Android Susun Blok: hak cipta, penggunaan yang diizinkan, item dalam game, Main Bareng, taruhan koin, dan iklan."
 >
   <article class="container-page max-w-3xl py-12 md:py-16">
     <div class="prose prose-custom max-w-none">
 <h1>Syarat Layanan Susun Blok</h1>
-<p class="meta">Berlaku sejak: 24 Desember 2026 · Pemegang hak cipta: Nekaragam (<a href="https://nekaragam.pages.dev">nekaragam.pages.dev</a>) · Developer: Wahyudi · Kontak: <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a></p>
+<p class="meta">Berlaku sejak: 24 Desember 2026 · Diperbarui: 26 Desember 2026 · Pemegang hak cipta: Nekaragam (<a href="https://nekaragam.pages.dev">nekaragam.pages.dev</a>) · Developer: Wahyudi · Kontak: <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a></p>
 
 <p>Dengan memasang atau memainkan Susun Blok ("aplikasi"), kamu menyetujui syarat berikut. Bila tidak setuju, jangan gunakan aplikasi ini.</p>
 
@@ -23,29 +23,43 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <ul>
   <li>Mendekompilasi, membongkar (reverse engineering), atau mencoba mengambil kode sumber aplikasi, kecuali sejauh diizinkan oleh hukum yang berlaku.</li>
   <li>Menyalin, memodifikasi, atau mendistribusikan ulang aplikasi, maupun membuat karya turunan darinya, termasuk merilis versi tiruan dengan nama lain.</li>
-  <li>Memakai cheat, mod, atau alat pihak ketiga untuk mengubah skor, koin, atau jalannya game.</li>
+  <li>Memakai cheat, mod, bot, aplikasi yang dimodifikasi, atau alat pihak ketiga untuk mengubah skor, koin, atau jalannya game, termasuk di Main Bareng.</li>
+  <li>Sengaja memanfaatkan bug untuk mendapat koin atau kemenangan.</li>
   <li>Mengklik iklan secara curang atau memanipulasi iklan dengan cara apa pun.</li>
 </ul>
 
 <h2>4. Koin dan item dalam game</h2>
-<p>Koin, skin, dan tema hanya berlaku di dalam aplikasi, tidak memiliki nilai uang, dan tidak dapat ditukar dengan uang atau dipindahkan. Data ini tersimpan di perangkatmu dan hilang bila aplikasi dihapus.</p>
+<p>Koin, skin, dan tema hanya berlaku di dalam aplikasi, tidak memiliki nilai uang, tidak dapat dibeli dengan uang, dan tidak dapat ditukar dengan uang atau dipindahkan. Data ini tersimpan di perangkatmu dan hilang bila aplikasi dihapus. Hadiah dan taruhan Main Bareng yang belum masuk ke perangkatmu dicatat sementara di server kami sampai aplikasi mengambilnya.</p>
 
-<h2>5. Iklan dan layanan pihak ketiga</h2>
-<p>Aplikasi ini gratis dan menampilkan iklan dari Google AdMob serta memakai layanan Firebase. Penggunaan data dijelaskan di <a href="https://wahyudi.dev/susunblok-kebijakan-privasi">Kebijakan Privasi</a>.</p>
+<h2>5. Main Bareng</h2>
+<p>Main Bareng adalah mode opsional untuk balapan 2 sampai 4 pemain lewat internet. Mode klasik tetap bisa dimainkan tanpa akun.</p>
+<ul>
+  <li><strong>Akun.</strong> Main Bareng memerlukan login dengan akun Google. Kamu bertanggung jawab atas aktivitas di akunmu.</li>
+  <li><strong>Nama panggilan.</strong> Nama panggilan dan avatarmu terlihat oleh pemain lain di room. Jangan memakai nama yang kasar, menghina, berbau SARA atau seksual, meniru orang lain, atau berisi iklan, tautan, atau kontak. Kami dapat mengganti nama seperti itu.</li>
+  <li><strong>Taruhan koin.</strong> Tuan room dapat memilih taruhan koin dalam game, atau Santai tanpa taruhan. Taruhan hanya memakai koin dalam game, yang tidak bisa dibeli maupun dicairkan menjadi uang atau barang. Taruhan adalah hadiah atas kemampuan bermain di antara teman, bukan perjudian.</li>
+  <li><strong>Pembagian pot.</strong> Dengan 2 pemain, juara mengambil seluruh pot. Dengan 3 atau 4 pemain, juara 1 mendapat 70% dan juara 2 mendapat 30%. Skor yang sama membagi hadiah tempat yang mereka tempati.</li>
+  <li><strong>Keluar atau terputus.</strong> Pemain yang menekan Keluar di tengah balapan, atau terputus terlalu lama, ditempatkan di urutan terakhir dan taruhannya tetap masuk ke pot.</li>
+  <li><strong>Hasil.</strong> Balok, langkah, item, dan skor diperiksa oleh server kami. Hasil dari server adalah hasil resmi.</li>
+  <li><strong>Pelanggaran.</strong> Bila kami menemukan kecurangan atau pelanggaran syarat ini, kami dapat membatalkan hasil balapan, menghapus catatan koin yang terkait, atau memblokir akun dari Main Bareng.</li>
+  <li><strong>Ketersediaan.</strong> Main Bareng bergantung pada internet dan server. Room bisa terhenti karena gangguan jaringan atau server. Tidak ada ganti rugi dalam bentuk uang.</li>
+</ul>
 
-<h2>6. Tanpa jaminan</h2>
+<h2>6. Iklan dan layanan pihak ketiga</h2>
+<p>Aplikasi ini gratis dan menampilkan iklan dari Google AdMob, memakai layanan Firebase, dan untuk Main Bareng memakai server di Cloudflare. Penggunaan data dijelaskan di <a href="https://wahyudi.dev/susunblok-kebijakan-privasi">Kebijakan Privasi</a>.</p>
+
+<h2>7. Tanpa jaminan</h2>
 <p>Aplikasi disediakan "sebagaimana adanya". Kami berusaha menjaganya berjalan baik, tetapi tidak menjamin aplikasi selalu bebas error atau tersedia. Sejauh diizinkan hukum, kami tidak bertanggung jawab atas kerugian tidak langsung akibat penggunaan aplikasi.</p>
 
-<h2>7. Perubahan dan penghentian</h2>
-<p>Kami dapat memperbarui, mengubah, atau menghentikan aplikasi maupun syarat ini. Perubahan syarat dimuat di halaman ini beserta tanggal berlakunya.</p>
+<h2>8. Perubahan dan penghentian</h2>
+<p>Kami dapat memperbarui, mengubah, atau menghentikan aplikasi, Main Bareng, maupun syarat ini. Perubahan syarat dimuat di halaman ini beserta tanggal berlakunya.</p>
 
-<h2>8. Hukum yang berlaku</h2>
+<h2>9. Hukum yang berlaku</h2>
 <p>Syarat ini tunduk pada hukum Republik Indonesia.</p>
 
 <hr>
 
 <h1>Terms of Service: Susun Blok</h1>
-<p class="meta">Effective: December 24, 2026 · Copyright holder: Nekaragam (<a href="https://nekaragam.pages.dev">nekaragam.pages.dev</a>) · Developer: Wahyudi · Contact: <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a></p>
+<p class="meta">Effective: December 24, 2026 · Updated: December 26, 2026 · Copyright holder: Nekaragam (<a href="https://nekaragam.pages.dev">nekaragam.pages.dev</a>) · Developer: Wahyudi · Contact: <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a></p>
 
 <p>By installing or playing Susun Blok ("the app"), you agree to these terms. If you do not agree, do not use the app.</p>
 
@@ -59,23 +73,37 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <ul>
   <li>Decompiling, disassembling, reverse engineering or attempting to extract the app's source code, except to the extent applicable law allows it.</li>
   <li>Copying, modifying or redistributing the app, or creating derivative works from it, including releasing a copy under another name.</li>
-  <li>Using cheats, mods or third-party tools to change scores, coins or gameplay.</li>
+  <li>Using cheats, mods, bots, modified apps or third-party tools to change scores, coins or gameplay, including in Main Bareng.</li>
+  <li>Deliberately exploiting bugs to gain coins or wins.</li>
   <li>Fraudulent ad clicks or any manipulation of ads.</li>
 </ul>
 
 <h2>4. Coins and in-game items</h2>
-<p>Coins, skins and themes exist only inside the app, have no monetary value, and cannot be exchanged for money or transferred. They are stored on your device and are removed when you uninstall the app.</p>
+<p>Coins, skins and themes exist only inside the app, have no monetary value, cannot be bought with money, and cannot be exchanged for money or transferred. They are stored on your device and are removed when you uninstall the app. Main Bareng prizes and stakes that have not reached your device yet are recorded on our server until the app collects them.</p>
 
-<h2>5. Ads and third-party services</h2>
-<p>The app is free, shows ads from Google AdMob and uses Firebase services. How data is used is described in the <a href="https://wahyudi.dev/susunblok-kebijakan-privasi">Privacy Policy</a>.</p>
+<h2>5. Main Bareng</h2>
+<p>Main Bareng is an optional mode for races between 2 to 4 players over the internet. Classic mode can still be played without an account.</p>
+<ul>
+  <li><strong>Account.</strong> Main Bareng requires signing in with a Google account. You are responsible for activity on your account.</li>
+  <li><strong>Nickname.</strong> Your nickname and avatar are visible to other players in a room. Do not use names that are offensive, insulting, hateful or sexual, that impersonate others, or that contain ads, links or contact details. We may change such names.</li>
+  <li><strong>Coin stakes.</strong> The room host may set a stake in in-game coins, or Santai for no stake. Stakes use in-game coins only, which cannot be bought or cashed out for money or goods. A stake is a prize for skill among friends, not gambling.</li>
+  <li><strong>Pot split.</strong> With 2 players the winner takes the whole pot. With 3 or 4 players, first place gets 70% and second place 30%. Tied scores share the prizes of the places they cover.</li>
+  <li><strong>Leaving or disconnecting.</strong> A player who presses Leave during a race, or stays disconnected too long, is ranked last and their stake stays in the pot.</li>
+  <li><strong>Results.</strong> Pieces, moves, items and scores are checked by our server. The server's result is the official result.</li>
+  <li><strong>Violations.</strong> If we find cheating or a breach of these terms, we may void race results, remove the related coin records, or block the account from Main Bareng.</li>
+  <li><strong>Availability.</strong> Main Bareng depends on the internet and our server. A room may stop because of network or server problems. There is no compensation in money.</li>
+</ul>
 
-<h2>6. No warranty</h2>
+<h2>6. Ads and third-party services</h2>
+<p>The app is free, shows ads from Google AdMob, uses Firebase services and, for Main Bareng, a server on Cloudflare. How data is used is described in the <a href="https://wahyudi.dev/susunblok-kebijakan-privasi">Privacy Policy</a>.</p>
+
+<h2>7. No warranty</h2>
 <p>The app is provided "as is". We try to keep it working well but do not guarantee it is always error-free or available. To the extent the law allows, we are not liable for indirect losses arising from use of the app.</p>
 
-<h2>7. Changes and termination</h2>
-<p>We may update, change or discontinue the app or these terms. Changes to the terms will be posted on this page with a new effective date.</p>
+<h2>8. Changes and termination</h2>
+<p>We may update, change or discontinue the app, Main Bareng or these terms. Changes to the terms will be posted on this page with a new effective date.</p>
 
-<h2>8. Governing law</h2>
+<h2>9. Governing law</h2>
 <p>These terms are governed by the laws of the Republic of Indonesia.</p>
     </div>
   </article>
