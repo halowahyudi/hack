@@ -17,7 +17,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <ol>
   <li>Buka aplikasi → <em>Pengaturan</em> (ikon roda gigi) → <em>Akun Main Bareng</em> → <em>Hapus akun</em>, lalu konfirmasi.</li>
 </ol>
-<p><strong>Yang terhapus seketika:</strong> akun Main Bareng (ID pemain, nama panggilan, avatar) dan catatan koin balapan di server kami, serta akun Firebase Authentication yang terhubung dengan akun Google-mu. Bila aplikasi tidak bisa dibuka lagi, minta penghapusan lewat email (Langkah 3) dan sebutkan email akun Google yang dipakai.</p>
+<p><strong>Yang terhapus seketika:</strong> akun Main Bareng (ID pemain, username, avatar, foto profil), laporan, dan catatan koin balapan di server kami, serta akun Firebase Authentication yang terhubung dengan akun Google-mu. Bila aplikasi tidak bisa dibuka lagi, minta penghapusan lewat email (Langkah 3) dan sebutkan email akun Google yang dipakai.</p>
 
 <h2>Langkah 1: Hapus data game di perangkat (langsung terhapus)</h2>
 <ol>
@@ -42,7 +42,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <thead><tr><th>Data</th><th>Disimpan oleh</th><th>Masa simpan</th></tr></thead>
   <tbody>
     <tr><td>Progres game, koin, pengaturan</td><td>Perangkatmu saja</td><td>Terhapus seketika lewat Langkah 1</td></tr>
-    <tr><td>Akun Main Bareng (ID pengguna Firebase, ID pemain, nama panggilan, avatar) dan catatan koin balapan</td><td>Server Main Bareng kami di Cloudflare</td><td>Sampai akun dihapus; terhapus seketika lewat Langkah 0</td></tr>
+    <tr><td>Akun Main Bareng (ID pengguna Firebase, ID pemain, username, avatar, foto profil), laporan, dan catatan koin balapan</td><td>Server Main Bareng kami di Cloudflare</td><td>Sampai akun dihapus; terhapus seketika lewat Langkah 0</td></tr>
     <tr><td>Data room selama balapan (papan, skor, item, ping)</td><td>Server Main Bareng kami di Cloudflare</td><td>Terhapus otomatis paling lama 30 menit setelah room tidak dipakai</td></tr>
     <tr><td>Akun login (ID pengguna, email, nama, foto profil Google)</td><td>Firebase Authentication (Google)</td><td>Sampai akun dihapus; terhapus lewat Langkah 0</td></tr>
     <tr><td>Log teknis server (alamat IP, waktu permintaan)</td><td>Cloudflare</td><td>Terhapus otomatis setelah beberapa hari</td></tr>
@@ -67,7 +67,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <ol>
   <li>Open the app → <em>Settings</em> (gear icon) → <em>Akun Main Bareng</em> → <em>Hapus akun</em>, then confirm.</li>
 </ol>
-<p><strong>Deleted immediately:</strong> your Main Bareng account (player ID, nickname, avatar) and race coin records on our server, and the Firebase Authentication account linked to your Google account. If you can no longer open the app, request deletion by email (Step 3) and mention the Google account email you used.</p>
+<p><strong>Deleted immediately:</strong> your Main Bareng account (player ID, username, avatar, profile photo), reports and race coin records on our server, and the Firebase Authentication account linked to your Google account. If you can no longer open the app, request deletion by email (Step 3) and mention the Google account email you used.</p>
 
 <h2>Step 1: Delete game data on your device (immediate)</h2>
 <ol>
@@ -91,7 +91,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <thead><tr><th>Data</th><th>Kept by</th><th>Retention</th></tr></thead>
   <tbody>
     <tr><td>Game progress, coins, settings</td><td>Your device only</td><td>Deleted immediately via Step 1</td></tr>
-    <tr><td>Main Bareng account (Firebase user ID, player ID, nickname, avatar) and race coin records</td><td>Our Main Bareng server on Cloudflare</td><td>Until the account is deleted; deleted immediately via Step 0</td></tr>
+    <tr><td>Main Bareng account (Firebase user ID, player ID, username, avatar, profile photo), reports and race coin records</td><td>Our Main Bareng server on Cloudflare</td><td>Until the account is deleted; deleted immediately via Step 0</td></tr>
     <tr><td>Room data during a race (board, score, items, ping)</td><td>Our Main Bareng server on Cloudflare</td><td>Deleted automatically at most 30 minutes after the room is idle</td></tr>
     <tr><td>Sign-in account (user ID, Google email, name, profile photo)</td><td>Firebase Authentication (Google)</td><td>Until the account is deleted; deleted via Step 0</td></tr>
     <tr><td>Server technical logs (IP address, request time)</td><td>Cloudflare</td><td>Deleted automatically after a few days</td></tr>
