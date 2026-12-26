@@ -14,7 +14,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <p>Susun Blok ("aplikasi") adalah game puzzle balok untuk Android. Kebijakan ini menjelaskan data apa yang dikumpulkan saat kamu bermain, untuk apa, dan pilihan yang kamu punya.</p>
 
 <h2>1. Data yang kami simpan di perangkatmu</h2>
-<p>Skor terbaik, jumlah koin, skin dan tema yang dimiliki, pengaturan (suara, getaran), serta game yang sedang berjalan disimpan <strong>hanya di perangkatmu</strong>. Kami tidak mengirim data ini ke server kami. Data ini hilang bila aplikasi dihapus. Satu-satunya pengecualian: perubahan koin dari Main Bareng (taruhan dan hadiah) dicatat di server sampai aplikasi mengambilnya (lihat bagian 3).</p>
+<p>Skor terbaik, jumlah koin, skin dan tema yang dimiliki, pengaturan (suara, getaran), serta game yang sedang berjalan disimpan di perangkatmu. Bila kamu bermain <strong>tanpa akun</strong>, data ini hanya ada di perangkatmu, tidak dikirim ke server kami, dan hilang bila aplikasi dihapus.</p>
+<p>Bila kamu masuk dengan akun Main Bareng, sejak versi 1.3.0 koin, skin, hadiah harian, dan rekormu juga disimpan di server kami supaya ikut akunmu (lihat bagian 3). Pengaturan dan game yang sedang berjalan tetap hanya di perangkatmu.</p>
 
 <h2>2. Mode klasik tanpa akun</h2>
 <p>Mode klasik tidak memiliki akun atau login, dan tidak meminta nama, email, nomor telepon, kontak, foto, atau lokasi akurat. Akun hanya dipakai bila kamu memilih bermain Main Bareng.</p>
@@ -28,11 +29,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <tr><td>Foto profil, bila kamu memasangnya: gambar persegi kecil (256 px) yang kamu pilih dari galeri. Data lokasi, kamera, dan waktu di dalam foto dihapus di perangkatmu sebelum dikirim.</td><td>Ditampilkan sebagai foto profilmu kepada pemain lain</td><td>Sampai kamu menghapus foto atau akun</td></tr>
   <tr><td>Ganti username: username yang diminta dan konfirmasi dari Google AdMob bahwa iklan berhadiah ditonton sampai selesai (ID pemain dan kode permintaan)</td><td>Memastikan username hanya berganti setelah iklan selesai</td><td>Paling lama 30 menit</td></tr>
   <tr><td>Laporan: ID pemain pelapor dan yang dilaporkan, jenis laporan (foto, username, atau suara), waktu</td><td>Menangani foto, username, dan perilaku di obrolan suara yang tidak pantas</td><td>Sampai akun pelapor atau yang dilaporkan dihapus</td></tr>
-  <tr><td>Catatan koin balapan: taruhan dan hadiah, kode room, waktu</td><td>Memastikan hadiah tetap masuk walau aplikasi ditutup sebelum balapan selesai</td><td>Sampai kamu menghapus akun</td></tr>
+  <tr><td>Koin dan progres (sejak versi 1.3.0): saldo koin, catatan asal dan pemakaian setiap koin (misalnya main, hadiah harian, misi, iklan, balapan, belanja), skin yang dimiliki, hari berturut-turut, skor terbaik, dan statistik main</td><td>Menyimpan koin dan skin di akunmu, menjalankan taruhan dan hadiah balapan, dan mencegah kecurangan koin</td><td>Sampai kamu menghapus akun</td></tr>
+  <tr><td>Penanda koin awal (sejak versi 1.3.0): kode acak satu arah (hash) dari ID akun Google-mu. Kode ini tidak bisa dibaca kembali menjadi akunmu.</td><td>Mencegah koin awal diambil berulang kali dengan menghapus lalu membuat ulang akun</td><td>180 hari sejak akun mulai menyimpan koin, <strong>juga bila akun dihapus</strong>, lalu dihapus otomatis</td></tr>
+  <tr><td>Teman (sejak versi 1.3.0): daftar teman, permintaan berteman, dan pemain yang kamu blokir</td><td>Menampilkan daftar teman dan mengundang ke room</td><td>Sampai kamu menghapusnya atau menghapus akun</td></tr>
+  <tr><td>Status online (sejak versi 1.3.0): apakah aplikasi sedang terbuka, kamu di room, atau balapan, dan waktu terakhir diperbarui</td><td>Menunjukkan kepada temanmu apakah kamu online</td><td>Hanya status terakhir, sampai kamu menghapus akun</td></tr>
+  <tr><td>Undangan ke room (sejak versi 1.3.0): ID pengundang dan yang diundang, waktu</td><td>Membatasi jumlah undangan supaya tidak mengganggu</td><td>Sekitar 1 sampai 2 hari</td></tr>
+  <tr><td>Token notifikasi untuk undangan teman (sejak versi 1.3.0)</td><td>Mengirim undangan saat aplikasi tertutup</td><td>Sampai kamu mematikan <em>Undangan teman</em>, keluar, atau menghapus akun</td></tr>
   <tr><td>Data room selama bermain: papan, skor, item, ping, pesan cepat, dan jumlah koin yang dilaporkan aplikasi untuk cek taruhan</td><td>Menjalankan dan mewasiti balapan</td><td>Hanya selama room dipakai; dihapus otomatis paling lama 30 menit setelah room tidak dipakai</td></tr>
   <tr><td>Log teknis: alamat IP, waktu dan jenis permintaan</td><td>Keamanan dan memperbaiki error</td><td>Disimpan Cloudflare beberapa hari</td></tr>
 </table>
-<p>Username, ID pemain, dan foto profil atau avatarmu dapat dilihat pemain Main Bareng lain. Pemain di room yang sama juga melihat papan, skor, item, ping, dan apakah koinmu cukup untuk taruhan. Pemain lain dapat melaporkan foto dan username, dan dapat menyembunyikan fotomu di perangkat mereka. Foto yang dilaporkan beberapa pemain disembunyikan otomatis sampai diperiksa. Kami tidak menjual data ini dan tidak memakainya untuk iklan.</p>
+<p>Username, ID pemain, dan foto profil atau avatarmu dapat dilihat pemain Main Bareng lain. Pemain di room yang sama juga melihat papan, skor, item, ping, dan apakah koinmu cukup untuk taruhan. Pemain lain dapat melaporkan foto dan username, dan dapat menyembunyikan fotomu di perangkat mereka. Foto yang dilaporkan beberapa pemain disembunyikan otomatis sampai diperiksa. Hanya temanmu yang melihat apakah kamu online, di room, atau balapan. Pemain lain dapat menemukanmu untuk berteman hanya dengan username atau ID pemain yang tepat, dan kamu bisa menolak atau memblokirnya. Kami tidak menjual data ini dan tidak memakainya untuk iklan.</p>
 <h3>Obrolan suara dan pesan cepat</h3>
 <p>Di room Main Bareng kamu bisa ngobrol pakai mic. Mic selalu mati saat kamu masuk room, dan aplikasi baru meminta izin mikrofon saat kamu menyalakannya pertama kali. Saat mic menyala, suaramu dikirim langsung melalui Cloudflare Realtime ke pemain lain di room yang sama. Suara <strong>tidak direkam dan tidak disimpan</strong>, baik oleh kami maupun di server. Mic mati otomatis saat aplikasi masuk ke latar belakang atau saat kamu keluar dari room. Kamu bisa mematikan suara teman kapan saja, membisukan pemain tertentu, dan melaporkan pemain yang berkata tidak pantas.</p>
 <p>Pesan cepat dan emot dipilih dari daftar yang sudah ditentukan di aplikasi (tanpa teks bebas). Pesan itu hanya diteruskan ke pemain di room yang sama selama room dipakai dan tidak disimpan.</p>
@@ -45,7 +51,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <tr><td>Firebase Analytics</td><td>ID instalasi aplikasi, peristiwa dalam game (mis. mulai/selesai main, skor), info perangkat</td><td>Memahami cara aplikasi dipakai dan memperbaikinya</td></tr>
   <tr><td>Firebase Crashlytics</td><td>Laporan crash, info perangkat dan sistem operasi</td><td>Menemukan dan memperbaiki error</td></tr>
   <tr><td>Firebase Remote Config</td><td>ID instalasi aplikasi</td><td>Menyesuaikan pengaturan game tanpa update</td></tr>
-  <tr><td>Firebase Cloud Messaging</td><td>Token notifikasi dan ID instalasi aplikasi, versi aplikasi</td><td>Mengirim kabar dan event game (mis. tema baru) ke perangkatmu</td></tr>
+  <tr><td>Firebase Cloud Messaging</td><td>Token notifikasi dan ID instalasi aplikasi, versi aplikasi</td><td>Mengirim kabar dan event game (mis. tema baru) serta undangan teman ke perangkatmu</td></tr>
   <tr><td>Firebase Authentication (hanya Main Bareng)</td><td>ID pengguna Firebase, email, nama, dan foto profil akun Google</td><td>Login ke Main Bareng</td></tr>
   <tr><td>Cloudflare (hanya Main Bareng)</td><td>Data di bagian 3, alamat IP, suara obrolan saat mic menyala (diteruskan langsung, tidak disimpan)</td><td>Menjalankan server Main Bareng</td></tr>
 </table>
@@ -55,11 +61,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <p>Aplikasi ini gratis dan menampilkan iklan. Kamu bisa mereset atau menghapus ID iklan, serta mematikan iklan yang dipersonalisasi, di <em>Pengaturan → Google → Iklan</em> pada perangkat Android-mu. Koin yang didapat dari menonton iklan hanya berlaku di dalam game dan tidak dapat ditukar dengan uang.</p>
 
 <h2>6. Notifikasi</h2>
-<p>Bila kamu mengizinkan notifikasi, aplikasi dapat menampilkan dua jenis notifikasi:</p>
+<p>Bila kamu mengizinkan notifikasi, aplikasi dapat menampilkan notifikasi berikut:</p>
 <ul>
   <li><strong>Pengingat harian</strong>: dijadwalkan di perangkatmu sendiri (notifikasi lokal). Tidak ada data yang dikirim untuk ini. Bisa dimatikan lewat <em>Pengingat harian</em> di menu Pengaturan aplikasi.</li>
-  <li><strong>Kabar &amp; event</strong>: kabar sesekali dari kami, misalnya tema baru atau event, dikirim lewat Firebase Cloud Messaging. Untuk ini aplikasi membuat token notifikasi acak yang tidak berisi data pribadi. Bila kamu mematikan <em>Kabar &amp; event</em> di menu Pengaturan aplikasi, token itu dihapus dan kabar tidak lagi dikirim.</li>
+  <li><strong>Kabar &amp; event</strong>: kabar sesekali dari kami, misalnya tema baru atau event, dikirim lewat Firebase Cloud Messaging. Untuk ini aplikasi membuat token notifikasi acak yang tidak berisi data pribadi. Bila kamu mematikan <em>Kabar &amp; event</em> di menu Pengaturan aplikasi, kabar tidak lagi dikirim.</li>
+  <li><strong>Undangan teman</strong> (sejak versi 1.3.0, hanya bila kamu masuk dengan akun): teman mengajakmu balapan saat aplikasi tertutup. Token notifikasi disimpan bersama akunmu untuk ini. Bisa dimatikan lewat <em>Undangan teman</em> di menu Pengaturan aplikasi.</li>
 </ul>
+<p>Bila <em>Kabar &amp; event</em> dan <em>Undangan teman</em> dua-duanya mati, token notifikasi di perangkatmu dihapus.</p>
 <p>Kamu juga bisa mematikan semua notifikasi Susun Blok di <em>Setelan</em> HP → <em>Aplikasi</em> → <em>Susun Blok</em> → <em>Notifikasi</em>.</p>
 
 <h2>7. Anak-anak</h2>
@@ -69,7 +77,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <p>Semua data yang dikirim oleh layanan di atas dienkripsi saat transit (HTTPS dan WebSocket aman). Data analitik disimpan oleh Google sesuai masa retensi layanan Firebase. Data akun Main Bareng disimpan di database Cloudflare D1 di wilayah Asia-Pasifik.</p>
 
 <h2>9. Hak kamu</h2>
-<p>Kamu bisa menghapus akun Main Bareng kapan saja lewat <em>Pengaturan</em> aplikasi → <em>Akun Main Bareng</em> → <em>Hapus akun</em>. Akun, username, foto profil, laporan, dan catatan koin di server kami langsung terhapus, begitu juga akun Firebase-mu. Kamu juga dapat meminta penghapusan data analitik yang terkait dengan perangkatmu dengan menghubungi <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a>. Menghapus aplikasi menghapus semua data yang tersimpan di perangkat. Panduan lengkap: <a href="https://wahyudi.dev/susunblok-hapus-data">wahyudi.dev/susunblok-hapus-data</a>.</p>
+<p>Kamu bisa menghapus akun Main Bareng kapan saja lewat <em>Pengaturan</em> aplikasi → <em>Akun Main Bareng</em> → <em>Hapus akun</em>. Akun, username, foto profil, laporan, koin, skin, progres, dan daftar teman di server kami langsung terhapus, begitu juga akun Firebase-mu. Yang tersisa hanya penanda koin awal di bagian 3, paling lama 180 hari. Kamu juga dapat meminta penghapusan data analitik yang terkait dengan perangkatmu dengan menghubungi <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a>. Menghapus aplikasi menghapus semua data yang tersimpan di perangkat. Panduan lengkap: <a href="https://wahyudi.dev/susunblok-hapus-data">wahyudi.dev/susunblok-hapus-data</a>.</p>
 
 <h2>10. Perubahan kebijakan</h2>
 <p>Kebijakan ini dapat diperbarui. Perubahan akan dimuat di halaman ini beserta tanggal berlakunya.</p>
@@ -82,7 +90,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <p>Susun Blok ("the app") is a block puzzle game for Android. This policy explains what data is collected when you play, why, and the choices you have.</p>
 
 <h2>1. Data stored on your device</h2>
-<p>Your best score, coins, owned skins and themes, settings (sound, vibration) and the game in progress are stored <strong>only on your device</strong>. We do not send them to our servers. They are removed when you uninstall the app. The one exception: coin changes from Main Bareng (stakes and prizes) are recorded on our server until the app collects them (see section 3).</p>
+<p>Your best score, coins, owned skins and themes, settings (sound, vibration) and the game in progress are stored on your device. If you play <strong>without an account</strong>, they exist only on your device, are not sent to our servers, and are removed when you uninstall the app.</p>
+<p>If you sign in with a Main Bareng account, then from version 1.3.0 your coins, skins, daily rewards and records are also kept on our server so that they follow your account (see section 3). Settings and the game in progress stay on your device only.</p>
 
 <h2>2. Classic mode needs no account</h2>
 <p>Classic mode has no account or login and does not ask for your name, email, phone number, contacts, photos or precise location. An account is used only if you choose to play Main Bareng.</p>
@@ -96,11 +105,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <tr><td>Profile photo, if you add one: a small square picture (256 px) you choose from your gallery. Location, camera and time data inside the photo are removed on your device before it is sent.</td><td>Shown to other players as your profile photo</td><td>Until you delete the photo or your account</td></tr>
   <tr><td>Username change: the requested username and Google AdMob's confirmation that the rewarded ad was watched to the end (player ID and request code)</td><td>Making sure a username only changes after the ad is finished</td><td>At most 30 minutes</td></tr>
   <tr><td>Reports: reporting and reported player IDs, report type (photo, username or voice), time</td><td>Dealing with inappropriate photos, usernames and behaviour in voice chat</td><td>Until the reporting or reported account is deleted</td></tr>
-  <tr><td>Race coin records: stakes and prizes, room code, time</td><td>Making sure prizes arrive even if the app was closed before the race ended</td><td>Until you delete your account</td></tr>
+  <tr><td>Coins and progress (from version 1.3.0): coin balance, a record of where each coin came from and went (such as play, daily rewards, missions, ads, races, purchases), owned skins, daily streak, best score and play statistics</td><td>Keeping your coins and skins in your account, running race stakes and prizes, and preventing coin cheating</td><td>Until you delete your account</td></tr>
+  <tr><td>Starting coins marker (from version 1.3.0): a one-way code (hash) of your Google account ID. It cannot be turned back into your account.</td><td>Stopping starting coins from being taken repeatedly by deleting and recreating an account</td><td>180 days from when the account started keeping coins, <strong>even if the account is deleted</strong>, then deleted automatically</td></tr>
+  <tr><td>Friends (from version 1.3.0): your friend list, friend requests and players you blocked</td><td>Showing your friends and inviting them to a room</td><td>Until you remove them or delete your account</td></tr>
+  <tr><td>Online status (from version 1.3.0): whether the app is open, you are in a room or racing, and when that was last updated</td><td>Showing your friends whether you are online</td><td>Only the latest status, until you delete your account</td></tr>
+  <tr><td>Room invites (from version 1.3.0): IDs of the inviting and invited player, time</td><td>Limiting invites so they do not become a nuisance</td><td>About 1 to 2 days</td></tr>
+  <tr><td>Notification token for friend invites (from version 1.3.0)</td><td>Sending an invite while the app is closed</td><td>Until you turn off <em>Undangan teman</em>, sign out or delete your account</td></tr>
   <tr><td>Room data while playing: board, score, items, ping, quick messages, and the coin balance the app reports for the stake check</td><td>Running and refereeing the race</td><td>Only while the room is in use; deleted automatically at most 30 minutes after the room is idle</td></tr>
   <tr><td>Technical logs: IP address, time and type of request</td><td>Security and fixing errors</td><td>Kept by Cloudflare for a few days</td></tr>
 </table>
-<p>Your username, player ID and profile photo or avatar can be seen by other Main Bareng players. Players in the same room also see your board, score, items, ping and whether your coins cover the stake. Other players can report photos and usernames, and can hide your photo on their own device. A photo reported by several players is hidden automatically until it is reviewed. We do not sell this data or use it for ads.</p>
+<p>Your username, player ID and profile photo or avatar can be seen by other Main Bareng players. Players in the same room also see your board, score, items, ping and whether your coins cover the stake. Other players can report photos and usernames, and can hide your photo on their own device. A photo reported by several players is hidden automatically until it is reviewed. Only your friends see whether you are online, in a room or racing. Other players can find you to become friends only with your exact username or player ID, and you can decline or block them. We do not sell this data or use it for ads.</p>
 <h3>Voice chat and quick messages</h3>
 <p>In a Main Bareng room you can talk over voice chat. Your mic is always off when you join a room, and the app only asks for microphone permission the first time you turn it on. While your mic is on, your voice is sent live through Cloudflare Realtime to the other players in the same room. Voice is <strong>not recorded and not stored</strong>, by us or on the server. The mic turns off automatically when the app goes to the background or you leave the room. You can turn your friends' voices off at any time, mute a specific player, and report a player who says something inappropriate.</p>
 <p>Quick messages and emotes are picked from a fixed list in the app (no free text). They are only passed on to the players in the same room while the room is in use, and are not stored.</p>
@@ -112,7 +126,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <tr><td>Firebase Analytics</td><td>App instance ID, in-game events (e.g. game start/end, score), device info</td><td>Understanding how the app is used and improving it</td></tr>
   <tr><td>Firebase Crashlytics</td><td>Crash reports, device and OS info</td><td>Finding and fixing errors</td></tr>
   <tr><td>Firebase Remote Config</td><td>App instance ID</td><td>Adjusting game settings without an update</td></tr>
-  <tr><td>Firebase Cloud Messaging</td><td>Notification token and app instance ID, app version</td><td>Sending game news and events (e.g. new themes) to your device</td></tr>
+  <tr><td>Firebase Cloud Messaging</td><td>Notification token and app instance ID, app version</td><td>Sending game news and events (e.g. new themes) and friend invites to your device</td></tr>
   <tr><td>Firebase Authentication (Main Bareng only)</td><td>Firebase user ID, Google account email, name and profile photo</td><td>Signing in to Main Bareng</td></tr>
   <tr><td>Cloudflare (Main Bareng only)</td><td>The data in section 3, IP address, voice chat audio while your mic is on (passed on live, not stored)</td><td>Running the Main Bareng server</td></tr>
 </table>
@@ -122,11 +136,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <p>The app is free and shows ads. You can reset or delete your advertising ID and opt out of personalised ads in <em>Settings → Google → Ads</em> on your Android device. Coins earned by watching ads are for in-game items only and cannot be exchanged for money.</p>
 
 <h2>6. Notifications</h2>
-<p>If you allow notifications, the app can show two kinds:</p>
+<p>If you allow notifications, the app can show the following:</p>
 <ul>
   <li><strong>Daily reminders</strong> are scheduled on your own device (local notifications). No data is sent for them. Turn them off with <em>Pengingat harian</em> in the app's Settings.</li>
-  <li><strong>News &amp; events</strong> are occasional messages from us, such as a new theme or an event, sent through Firebase Cloud Messaging. For these the app creates a random notification token that contains no personal data. Turning off <em>Kabar &amp; event</em> in the app's Settings deletes that token and stops these messages.</li>
+  <li><strong>News &amp; events</strong> are occasional messages from us, such as a new theme or an event, sent through Firebase Cloud Messaging. For these the app creates a random notification token that contains no personal data. Turning off <em>Kabar &amp; event</em> in the app's Settings stops these messages.</li>
+  <li><strong>Friend invites</strong> (from version 1.3.0, only if you are signed in): a friend asks you to a race while the app is closed. The notification token is kept with your account for this. Turn them off with <em>Undangan teman</em> in the app's Settings.</li>
 </ul>
+<p>When both <em>Kabar &amp; event</em> and <em>Undangan teman</em> are off, the notification token on your device is deleted.</p>
 <p>You can also turn off all Susun Blok notifications in your phone's <em>Settings</em> → <em>Apps</em> → <em>Susun Blok</em> → <em>Notifications</em>.</p>
 
 <h2>7. Children</h2>
@@ -136,7 +152,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <p>All data sent by the services above is encrypted in transit (HTTPS and secure WebSocket). Analytics data is kept by Google according to Firebase's retention settings. Main Bareng account data is stored in a Cloudflare D1 database in the Asia-Pacific region.</p>
 
 <h2>9. Your rights</h2>
-<p>You can delete your Main Bareng account at any time in the app's <em>Settings</em> → <em>Akun Main Bareng</em> → <em>Hapus akun</em>. Your account, username, profile photo, reports and coin records on our server are deleted immediately, and so is your Firebase account. You can also request deletion of analytics data linked to your device by emailing <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a>. Uninstalling the app removes all data stored on the device. Full guide: <a href="https://wahyudi.dev/susunblok-hapus-data">wahyudi.dev/susunblok-hapus-data</a>.</p>
+<p>You can delete your Main Bareng account at any time in the app's <em>Settings</em> → <em>Akun Main Bareng</em> → <em>Hapus akun</em>. Your account, username, profile photo, reports, coins, skins, progress and friend list on our server are deleted immediately, and so is your Firebase account. Only the starting coins marker in section 3 remains, for at most 180 days. You can also request deletion of analytics data linked to your device by emailing <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a>. Uninstalling the app removes all data stored on the device. Full guide: <a href="https://wahyudi.dev/susunblok-hapus-data">wahyudi.dev/susunblok-hapus-data</a>.</p>
 
 <h2>10. Changes</h2>
 <p>We may update this policy. Changes will be posted on this page with a new effective date.</p>
