@@ -27,12 +27,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <tr><td>Akun: ID pengguna Firebase, ID pemain acak, username, warna avatar, waktu dibuat, waktu terakhir ganti username</td><td>Mengenali kamu di room dan menampilkan profilmu</td><td>Sampai kamu menghapus akun</td></tr>
   <tr><td>Foto profil, bila kamu memasangnya: gambar persegi kecil (256 px) yang kamu pilih dari galeri. Data lokasi, kamera, dan waktu di dalam foto dihapus di perangkatmu sebelum dikirim.</td><td>Ditampilkan sebagai foto profilmu kepada pemain lain</td><td>Sampai kamu menghapus foto atau akun</td></tr>
   <tr><td>Ganti username: username yang diminta dan konfirmasi dari Google AdMob bahwa iklan berhadiah ditonton sampai selesai (ID pemain dan kode permintaan)</td><td>Memastikan username hanya berganti setelah iklan selesai</td><td>Paling lama 30 menit</td></tr>
-  <tr><td>Laporan: ID pemain pelapor dan yang dilaporkan, jenis laporan (foto atau username), waktu</td><td>Menangani foto dan username yang tidak pantas</td><td>Sampai akun pelapor atau yang dilaporkan dihapus</td></tr>
+  <tr><td>Laporan: ID pemain pelapor dan yang dilaporkan, jenis laporan (foto, username, atau suara), waktu</td><td>Menangani foto, username, dan perilaku di obrolan suara yang tidak pantas</td><td>Sampai akun pelapor atau yang dilaporkan dihapus</td></tr>
   <tr><td>Catatan koin balapan: taruhan dan hadiah, kode room, waktu</td><td>Memastikan hadiah tetap masuk walau aplikasi ditutup sebelum balapan selesai</td><td>Sampai kamu menghapus akun</td></tr>
-  <tr><td>Data room selama bermain: papan, skor, item, ping, dan jumlah koin yang dilaporkan aplikasi untuk cek taruhan</td><td>Menjalankan dan mewasiti balapan</td><td>Hanya selama room dipakai; dihapus otomatis paling lama 30 menit setelah room tidak dipakai</td></tr>
+  <tr><td>Data room selama bermain: papan, skor, item, ping, pesan cepat, dan jumlah koin yang dilaporkan aplikasi untuk cek taruhan</td><td>Menjalankan dan mewasiti balapan</td><td>Hanya selama room dipakai; dihapus otomatis paling lama 30 menit setelah room tidak dipakai</td></tr>
   <tr><td>Log teknis: alamat IP, waktu dan jenis permintaan</td><td>Keamanan dan memperbaiki error</td><td>Disimpan Cloudflare beberapa hari</td></tr>
 </table>
 <p>Username, ID pemain, dan foto profil atau avatarmu dapat dilihat pemain Main Bareng lain. Pemain di room yang sama juga melihat papan, skor, item, ping, dan apakah koinmu cukup untuk taruhan. Pemain lain dapat melaporkan foto dan username, dan dapat menyembunyikan fotomu di perangkat mereka. Foto yang dilaporkan beberapa pemain disembunyikan otomatis sampai diperiksa. Kami tidak menjual data ini dan tidak memakainya untuk iklan.</p>
+<h3>Obrolan suara dan pesan cepat</h3>
+<p>Di room Main Bareng kamu bisa ngobrol pakai mic. Mic selalu mati saat kamu masuk room, dan aplikasi baru meminta izin mikrofon saat kamu menyalakannya pertama kali. Saat mic menyala, suaramu dikirim langsung melalui Cloudflare Realtime ke pemain lain di room yang sama. Suara <strong>tidak direkam dan tidak disimpan</strong>, baik oleh kami maupun di server. Mic mati otomatis saat aplikasi masuk ke latar belakang atau saat kamu keluar dari room. Kamu bisa mematikan suara teman kapan saja, membisukan pemain tertentu, dan melaporkan pemain yang berkata tidak pantas.</p>
+<p>Pesan cepat dan emot dipilih dari daftar yang sudah ditentukan di aplikasi (tanpa teks bebas). Pesan itu hanya diteruskan ke pemain di room yang sama selama room dipakai dan tidak disimpan.</p>
 
 <h2>4. Layanan pihak ketiga</h2>
 <p>Aplikasi memakai layanan Google berikut, yang dapat mengumpulkan data secara otomatis:</p>
@@ -44,7 +47,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <tr><td>Firebase Remote Config</td><td>ID instalasi aplikasi</td><td>Menyesuaikan pengaturan game tanpa update</td></tr>
   <tr><td>Firebase Cloud Messaging</td><td>Token notifikasi dan ID instalasi aplikasi, versi aplikasi</td><td>Mengirim kabar dan event game (mis. tema baru) ke perangkatmu</td></tr>
   <tr><td>Firebase Authentication (hanya Main Bareng)</td><td>ID pengguna Firebase, email, nama, dan foto profil akun Google</td><td>Login ke Main Bareng</td></tr>
-  <tr><td>Cloudflare (hanya Main Bareng)</td><td>Data di bagian 3, alamat IP</td><td>Menjalankan server Main Bareng</td></tr>
+  <tr><td>Cloudflare (hanya Main Bareng)</td><td>Data di bagian 3, alamat IP, suara obrolan saat mic menyala (diteruskan langsung, tidak disimpan)</td><td>Menjalankan server Main Bareng</td></tr>
 </table>
 <p>Data layanan Google diproses oleh Google sesuai <a href="https://policies.google.com/privacy">Kebijakan Privasi Google</a>. Cara Google memakai data dari aplikasi mitra: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.</p>
 
@@ -92,12 +95,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <tr><td>Account: Firebase user ID, random player ID, username, avatar colour, creation time, time of the last username change</td><td>Recognising you in rooms and showing your profile</td><td>Until you delete your account</td></tr>
   <tr><td>Profile photo, if you add one: a small square picture (256 px) you choose from your gallery. Location, camera and time data inside the photo are removed on your device before it is sent.</td><td>Shown to other players as your profile photo</td><td>Until you delete the photo or your account</td></tr>
   <tr><td>Username change: the requested username and Google AdMob's confirmation that the rewarded ad was watched to the end (player ID and request code)</td><td>Making sure a username only changes after the ad is finished</td><td>At most 30 minutes</td></tr>
-  <tr><td>Reports: reporting and reported player IDs, report type (photo or username), time</td><td>Dealing with inappropriate photos and usernames</td><td>Until the reporting or reported account is deleted</td></tr>
+  <tr><td>Reports: reporting and reported player IDs, report type (photo, username or voice), time</td><td>Dealing with inappropriate photos, usernames and behaviour in voice chat</td><td>Until the reporting or reported account is deleted</td></tr>
   <tr><td>Race coin records: stakes and prizes, room code, time</td><td>Making sure prizes arrive even if the app was closed before the race ended</td><td>Until you delete your account</td></tr>
-  <tr><td>Room data while playing: board, score, items, ping, and the coin balance the app reports for the stake check</td><td>Running and refereeing the race</td><td>Only while the room is in use; deleted automatically at most 30 minutes after the room is idle</td></tr>
+  <tr><td>Room data while playing: board, score, items, ping, quick messages, and the coin balance the app reports for the stake check</td><td>Running and refereeing the race</td><td>Only while the room is in use; deleted automatically at most 30 minutes after the room is idle</td></tr>
   <tr><td>Technical logs: IP address, time and type of request</td><td>Security and fixing errors</td><td>Kept by Cloudflare for a few days</td></tr>
 </table>
 <p>Your username, player ID and profile photo or avatar can be seen by other Main Bareng players. Players in the same room also see your board, score, items, ping and whether your coins cover the stake. Other players can report photos and usernames, and can hide your photo on their own device. A photo reported by several players is hidden automatically until it is reviewed. We do not sell this data or use it for ads.</p>
+<h3>Voice chat and quick messages</h3>
+<p>In a Main Bareng room you can talk over voice chat. Your mic is always off when you join a room, and the app only asks for microphone permission the first time you turn it on. While your mic is on, your voice is sent live through Cloudflare Realtime to the other players in the same room. Voice is <strong>not recorded and not stored</strong>, by us or on the server. The mic turns off automatically when the app goes to the background or you leave the room. You can turn your friends' voices off at any time, mute a specific player, and report a player who says something inappropriate.</p>
+<p>Quick messages and emotes are picked from a fixed list in the app (no free text). They are only passed on to the players in the same room while the room is in use, and are not stored.</p>
 
 <h2>4. Third-party services</h2>
 <table>
@@ -108,7 +114,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <tr><td>Firebase Remote Config</td><td>App instance ID</td><td>Adjusting game settings without an update</td></tr>
   <tr><td>Firebase Cloud Messaging</td><td>Notification token and app instance ID, app version</td><td>Sending game news and events (e.g. new themes) to your device</td></tr>
   <tr><td>Firebase Authentication (Main Bareng only)</td><td>Firebase user ID, Google account email, name and profile photo</td><td>Signing in to Main Bareng</td></tr>
-  <tr><td>Cloudflare (Main Bareng only)</td><td>The data in section 3, IP address</td><td>Running the Main Bareng server</td></tr>
+  <tr><td>Cloudflare (Main Bareng only)</td><td>The data in section 3, IP address, voice chat audio while your mic is on (passed on live, not stored)</td><td>Running the Main Bareng server</td></tr>
 </table>
 <p>Data from Google services is processed by Google under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. See also <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from partner apps</a>.</p>
 
