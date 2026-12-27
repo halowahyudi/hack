@@ -9,7 +9,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <article class="container-page max-w-3xl py-12 md:py-16">
     <div class="prose prose-custom max-w-none">
 <h1>Kebijakan Privasi Susun Blok</h1>
-<p class="meta">Berlaku sejak: 15 Desember 2026 · Diperbarui: 26 Desember 2026 · Developer: Wahyudi · Kontak: <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a></p>
+<p class="meta">Berlaku sejak: 15 Desember 2026 · Diperbarui: 27 Desember 2026 · Developer: Wahyudi · Kontak: <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a></p>
 
 <p>Susun Blok ("aplikasi") adalah game puzzle balok untuk Android. Kebijakan ini menjelaskan data apa yang dikumpulkan saat kamu bermain, untuk apa, dan pilihan yang kamu punya.</p>
 
@@ -52,6 +52,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <tr><td>Firebase Crashlytics</td><td>Laporan crash, info perangkat dan sistem operasi</td><td>Menemukan dan memperbaiki error</td></tr>
   <tr><td>Firebase Remote Config</td><td>ID instalasi aplikasi</td><td>Menyesuaikan pengaturan game tanpa update</td></tr>
   <tr><td>Firebase Cloud Messaging</td><td>Token notifikasi dan ID instalasi aplikasi, versi aplikasi</td><td>Mengirim kabar dan event game (mis. tema baru) serta undangan teman ke perangkatmu</td></tr>
+  <tr><td>RevenueCat dan Google Play (sejak versi 1.4.0)</td><td>Tema premium yang dibeli, waktu dan nomor transaksi, ID pengguna Firebase bila kamu masuk atau ID acak bila tidak, info perangkat, versi aplikasi, alamat IP. Data kartu atau rekening hanya diproses Google Play dan tidak pernah kami terima</td><td>Menjual tema premium, membukanya di akunmu, dan memulihkannya di HP lain</td></tr>
   <tr><td>Firebase Authentication (hanya Main Bareng)</td><td>ID pengguna Firebase, email, nama, dan foto profil akun Google</td><td>Login ke Main Bareng</td></tr>
   <tr><td>Cloudflare (hanya Main Bareng)</td><td>Data di bagian 3, alamat IP, suara obrolan saat mic menyala (diteruskan langsung, tidak disimpan)</td><td>Menjalankan server Main Bareng</td></tr>
 </table>
@@ -77,7 +78,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <p>Semua data yang dikirim oleh layanan di atas dienkripsi saat transit (HTTPS dan WebSocket aman). Data analitik disimpan oleh Google sesuai masa retensi layanan Firebase. Data akun Main Bareng disimpan di database Cloudflare D1 di wilayah Asia-Pasifik.</p>
 
 <h2>9. Hak kamu</h2>
-<p>Kamu bisa menghapus akun Main Bareng kapan saja lewat <em>Pengaturan</em> aplikasi → <em>Akun Main Bareng</em> → <em>Hapus akun</em>. Akun, username, foto profil, laporan, koin, skin, progres, dan daftar teman di server kami langsung terhapus, begitu juga akun Firebase-mu. Yang tersisa hanya penanda koin awal di bagian 3, paling lama 180 hari. Kamu juga dapat meminta penghapusan data analitik yang terkait dengan perangkatmu dengan menghubungi <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a>. Menghapus aplikasi menghapus semua data yang tersimpan di perangkat. Panduan lengkap: <a href="https://wahyudi.dev/susunblok-hapus-data">wahyudi.dev/susunblok-hapus-data</a>.</p>
+<p>Kamu bisa menghapus akun Main Bareng kapan saja lewat <em>Pengaturan</em> aplikasi → <em>Akun Main Bareng</em> → <em>Hapus akun</em>. Akun, username, foto profil, laporan, koin, skin, progres, dan daftar teman di server kami langsung terhapus, begitu juga akun Firebase-mu. Catatan pembelian tema premium tetap ada di Google Play dan RevenueCat, supaya pembelianmu bisa dipulihkan; minta kami menghapusnya di RevenueCat lewat kontak di bawah. Yang tersisa hanya penanda koin awal di bagian 3, paling lama 180 hari. Kamu juga dapat meminta penghapusan data analitik yang terkait dengan perangkatmu dengan menghubungi <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a>. Menghapus aplikasi menghapus semua data yang tersimpan di perangkat. Panduan lengkap: <a href="https://wahyudi.dev/susunblok-hapus-data">wahyudi.dev/susunblok-hapus-data</a>.</p>
 
 <h2>10. Perubahan kebijakan</h2>
 <p>Kebijakan ini dapat diperbarui. Perubahan akan dimuat di halaman ini beserta tanggal berlakunya.</p>
@@ -85,7 +86,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <hr>
 
 <h1>Privacy Policy: Susun Blok</h1>
-<p class="meta">Effective: December 15, 2026 · Updated: December 26, 2026 · Developer: Wahyudi · Contact: <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a></p>
+<p class="meta">Effective: December 15, 2026 · Updated: December 27, 2026 · Developer: Wahyudi · Contact: <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a></p>
 
 <p>Susun Blok ("the app") is a block puzzle game for Android. This policy explains what data is collected when you play, why, and the choices you have.</p>
 
@@ -127,6 +128,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <tr><td>Firebase Crashlytics</td><td>Crash reports, device and OS info</td><td>Finding and fixing errors</td></tr>
   <tr><td>Firebase Remote Config</td><td>App instance ID</td><td>Adjusting game settings without an update</td></tr>
   <tr><td>Firebase Cloud Messaging</td><td>Notification token and app instance ID, app version</td><td>Sending game news and events (e.g. new themes) and friend invites to your device</td></tr>
+  <tr><td>RevenueCat and Google Play (from version 1.4.0)</td><td>Premium themes bought, time and number of the transaction, your Firebase user ID when signed in or a random ID when not, device info, app version, IP address. Card or bank details are handled by Google Play only and never reach us</td><td>Selling premium themes, opening them in your account and restoring them on another phone</td></tr>
   <tr><td>Firebase Authentication (Main Bareng only)</td><td>Firebase user ID, Google account email, name and profile photo</td><td>Signing in to Main Bareng</td></tr>
   <tr><td>Cloudflare (Main Bareng only)</td><td>The data in section 3, IP address, voice chat audio while your mic is on (passed on live, not stored)</td><td>Running the Main Bareng server</td></tr>
 </table>
@@ -152,7 +154,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <p>All data sent by the services above is encrypted in transit (HTTPS and secure WebSocket). Analytics data is kept by Google according to Firebase's retention settings. Main Bareng account data is stored in a Cloudflare D1 database in the Asia-Pacific region.</p>
 
 <h2>9. Your rights</h2>
-<p>You can delete your Main Bareng account at any time in the app's <em>Settings</em> → <em>Akun Main Bareng</em> → <em>Hapus akun</em>. Your account, username, profile photo, reports, coins, skins, progress and friend list on our server are deleted immediately, and so is your Firebase account. Only the starting coins marker in section 3 remains, for at most 180 days. You can also request deletion of analytics data linked to your device by emailing <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a>. Uninstalling the app removes all data stored on the device. Full guide: <a href="https://wahyudi.dev/susunblok-hapus-data">wahyudi.dev/susunblok-hapus-data</a>.</p>
+<p>You can delete your Main Bareng account at any time in the app's <em>Settings</em> → <em>Akun Main Bareng</em> → <em>Hapus akun</em>. Your account, username, profile photo, reports, coins, skins, progress and friend list on our server are deleted immediately, and so is your Firebase account. The record of premium themes you bought stays with Google Play and RevenueCat so that your purchase can be restored; ask us through the contact below to delete it at RevenueCat. Only the starting coins marker in section 3 remains, for at most 180 days. You can also request deletion of analytics data linked to your device by emailing <a href="mailto:hi@wahyudi.dev">hi@wahyudi.dev</a>. Uninstalling the app removes all data stored on the device. Full guide: <a href="https://wahyudi.dev/susunblok-hapus-data">wahyudi.dev/susunblok-hapus-data</a>.</p>
 
 <h2>10. Changes</h2>
 <p>We may update this policy. Changes will be posted on this page with a new effective date.</p>
